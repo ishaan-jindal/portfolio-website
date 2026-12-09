@@ -4,9 +4,9 @@ Site: https://ishaanjindal.tech
 Projects I built:
 - Runnix: a sandbox for running untrusted code with Docker + gVisor isolation.
 - Termchat: anonymous terminal chatrooms for realtime collaboration.
+- BOSS vs YOU: a pixel-dungeon boss battler against an LLM that learns your habits.
+- Vaults Hub: an MCP server for Obsidian-style Markdown vaults.
 - Termchat Mobile: the Android client for termchat, in closed beta on Google Play.
-- SwiftWrite: a local-first Flutter writing app with Markdown and optional sync.
-- WeDroid: a club management app for members, events, and internal updates.
 - Steal CSS: an experiment that extracts and remixes a page's styling.
 
 GitHub: https://github.com/ishaan-jindal

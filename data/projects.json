@@ -46,6 +46,51 @@
     "liveLink": "https://termchat.sacred99.online"
   },
   {
+    "id": "boss-vs-you",
+    "title": "BOSS vs YOU",
+    "shortTitle": "LLM boss battler",
+    "asciiLabel": "[BvY]",
+    "category": "Game",
+    "description": "A pixel-dungeon boss battler I built against an LLM that learns my habits across runs. One transforming boss, telegraphed windups, and 93 tests.",
+    "stack": [
+      "Python",
+      "LLM",
+      "Canvas",
+      "Web Audio",
+      "Docker"
+    ],
+    "highlights": [
+      "Boss forms tactics from your last 60 fights",
+      "Dash i-frames, lunge, ranged special, potions",
+      "Procedural pixel sprites and Web Audio SFX",
+      "Deterministic offline stub, so it never 500s"
+    ],
+    "githubLink": "https://github.com/ishaan-jindal/boss-vs-you",
+    "liveLink": "https://boss-vs-you.onrender.com"
+  },
+  {
+    "id": "vaults-hub",
+    "title": "Vaults Hub",
+    "shortTitle": "Markdown vault MCP",
+    "asciiLabel": "[VH]",
+    "category": "Developer Tool",
+    "description": "An MCP server I built to expose Obsidian-style Markdown vaults to agents. Published on npm, stdio-only, and auto-versioned with git.",
+    "stack": [
+      "Python",
+      "MCP",
+      "Markdown",
+      "Git",
+      "npm"
+    ],
+    "highlights": [
+      "No ports, windows, or API keys",
+      "Read, write, search, and move notes with concurrency checks",
+      "Every change auto-versioned in local git",
+      "Install with npx vaults-hub"
+    ],
+    "githubLink": "https://github.com/ishaan-jindal/vaults-hub"
+  },
+  {
     "id": "termchat-mobile",
     "title": "Termchat Mobile",
     "shortTitle": "Termchat in your pocket",
@@ -66,49 +111,6 @@
     "githubLink": "https://github.com/ishaan-jindal/termchat-mobile",
     "liveLink": "https://play.google.com/store/apps/details?id=tech.ishaanjindal.termchat",
     "testerLink": "https://groups.google.com/g/termchat-testers/"
-  },
-  {
-    "id": "swift-write",
-    "title": "SwiftWrite",
-    "shortTitle": "Local-first writing desk",
-    "asciiLabel": "[SW]",
-    "category": "Productivity",
-    "description": "A writing app I built for my own notes: Markdown, local-first storage, optional sync, and a code runner for when a note becomes a scratchpad. Flutter and BLoC.",
-    "stack": [
-      "Flutter",
-      "BLoC",
-      "Markdown",
-      "Local-first storage",
-      "Sync"
-    ],
-    "highlights": [
-      "Markdown-first, keyboard-friendly",
-      "Local storage is the source of truth",
-      "Optional sync, never required",
-      "Run code without leaving the note"
-    ],
-    "githubLink": "https://github.com/ishaan-jindal/SwiftWrite"
-  },
-  {
-    "id": "wedroid",
-    "title": "WeDroid",
-    "shortTitle": "Club ops app",
-    "asciiLabel": "[WD]",
-    "category": "Application",
-    "description": "A club management app I built with Android Club VITC: members, events, and updates without a spreadsheet graveyard. Flutter and Supabase.",
-    "stack": [
-      "Flutter",
-      "Supabase",
-      "PostgreSQL",
-      "Auth"
-    ],
-    "highlights": [
-      "Member and event flows that stay out of the way",
-      "Auth and state backed by Supabase",
-      "Cross-platform Flutter client"
-    ],
-    "githubLink": "https://github.com/Android-Club-VITC/WeDroid",
-    "liveLink": "https://wedroid.sacred99.online/"
   },
   {
     "id": "steal-css",
