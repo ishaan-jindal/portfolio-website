@@ -12,8 +12,10 @@ import { EASE, Stagger, StaggerItem } from "../utils/motion";
 const sections = [
   { id: "about", num: "01", label: "About" },
   { id: "projects", num: "02", label: "Projects" },
-  { id: "skills", num: "03", label: "Skills" },
-  { id: "contact", num: "04", label: "Contact" },
+  { id: "terminal", num: "03", label: "Terminal" },
+  { id: "quests", num: "04", label: "Quests" },
+  { id: "skills", num: "05", label: "Skills" },
+  { id: "contact", num: "06", label: "Contact" },
 ];
 
 const disciplines = ["Build", "Deploy", "Automate", "Repeat"];
@@ -73,13 +75,13 @@ const NavItem = ({
 );
 
 const ScrollProgress = () => {
-  const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
-  if (prefersReducedMotion) return null;
+  // Hidden via CSS under reduced motion (not unmounted) so SSR and client
+  // trees match during hydration.
   return (
     <motion.div
       aria-hidden="true"
-      className="absolute bottom-[-1px] left-0 h-px w-full origin-left bg-[var(--accent)]"
+      className="scroll-progress absolute bottom-[-1px] left-0 h-px w-full origin-left bg-[var(--accent)]"
       style={{ scaleX: scrollYProgress }}
     />
   );
@@ -189,7 +191,7 @@ const Header = () => {
             </a>
           </div>
 
-          <nav className="hidden items-center gap-7 md:flex" aria-label="Sections">
+          <nav className="hidden items-center gap-5 md:flex lg:gap-7" aria-label="Sections">
             {sections.map((section) => (
               <NavItem
                 key={section.id}
@@ -234,7 +236,7 @@ const Header = () => {
         {mobileOpen && (
           <motion.div
             id="mobile-menu"
-            className="mobile-menu-panel fixed inset-0 z-40 flex flex-col justify-center bg-[var(--background)] px-5 sm:px-8 md:hidden"
+            className="mobile-menu-panel fixed inset-0 z-40 flex flex-col justify-center overflow-y-auto bg-[var(--background)] px-5 sm:px-8 md:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

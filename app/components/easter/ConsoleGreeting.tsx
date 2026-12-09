@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 
 const BANNER = `
  %c ISHAAN JINDAL — portfolio v2.6.0
- %c build: terminals · apps · infra · tea
+ %c build: terminals · apps · infra · tea · cats
 `;
 
 declare global {
@@ -24,7 +24,7 @@ const SPELLS: Record<string, { hint: string; reply: string; route?: string }> = 
   whoami: {
     hint: "who runs this thing",
     reply:
-      "ishaan jindal — software developer (india). terminals, apps, infra. hire him maybe?",
+      "I'm Ishaan, a software developer in India. I build terminals, apps, and infra. Hiring? I'm around.",
   },
   tea: { hint: "the /tea room", reply: "brewing…", route: "/tea" },
   matrix: {

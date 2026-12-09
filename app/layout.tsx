@@ -22,7 +22,7 @@ export const viewport: Viewport = {
 };
 
 const siteDescription =
-  "Software developer building terminal tools, mobile apps, web experiments, and the infrastructure behind them.";
+  "I build terminal tools, mobile apps, web experiments, and the infrastructure behind them. Most of it is open source.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ishaanjindal.tech"),

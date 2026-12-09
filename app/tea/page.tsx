@@ -31,7 +31,8 @@ export default function TeaPage() {
       <h1 className="section-title mt-4">Tea room</h1>
       <p className="mt-3 max-w-[60ch] font-mono text-[0.8125rem] leading-relaxed text-[var(--muted)]">
         $ brew tea --strong. you typed the word, you earned the cup.
-        no tracking, no cookies — just leaves and hot water.
+        no signup, no feed, no algorithm. just leaves, hot water, and one
+        sleeping cat.
       </p>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1.1fr]">
@@ -56,6 +57,7 @@ export default function TeaPage() {
               01 / earl grey. no sugar. ever.<br />
               02 / tabs over spaces. fight us.<br />
               03 / ship it, then steep it.<br />
+              04 / do not wake the cat.<br />
             </p>
           </div>
         </div>
@@ -65,9 +67,10 @@ export default function TeaPage() {
           <div className="ascii-panel p-5 sm:p-6">
             <p className="eyebrow">While it steeps</p>
             <p className="mt-3 text-sm leading-relaxed text-[var(--soft)]">
-              Ishaan builds terminal tools, mobile apps, and web experiments —
-              plus the infrastructure they run on. This room runs on nothing.
-              That&apos;s the joke. That&apos;s also the architecture.
+              I build terminal tools, mobile apps, and web experiments, plus
+              the infrastructure they run on. This room runs on nothing.
+              That&apos;s the joke. That&apos;s also the architecture. The cat
+              is asleep.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               <Link href="/" className="text-button">

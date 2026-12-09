@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "Resume of Ishaan Jindal — software developer.",
+    "My resume: software developer working on systems, terminals, and the web.",
   alternates: {
     canonical: "/resume",
   },

@@ -912,3 +912,139 @@ body:has(.admin-dashboard-wrapper) main {
 .admin-tag-remove:hover {
   color: var(--accent);
 }
+
+/* ── Home redesign · pass 1 (append-only; everything above untouched) ── */
+
+/* Marquee band — disciplines on loop. Pure CSS; static under reduced motion. */
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+/* Two identical groups; -50% shifts exactly one group for a seamless loop. */
+.marquee__group {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+}
+
+.marquee__cell {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.marquee__word {
+  font-size: clamp(1.05rem, 1.8vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--foreground);
+}
+
+.marquee__slash {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Mascot duotone: threshold to black/white, multiply over the house red so
+   the field lands exactly on --accent and the cat stays black. */
+.mascot-duotone {
+  filter: grayscale(1) brightness(2.2) contrast(6);
+  mix-blend-mode: multiply;
+}
+
+/* Stats band numerals. */
+.stat-num {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* Ink-on-red variants for the hero poster / mascot band. */
+.eyebrow--ink {
+  color: rgba(10, 10, 10, 0.8);
+}
+
+.text-button--ink {
+  background: var(--background);
+  border-color: var(--background);
+  color: var(--foreground);
+}
+
+.text-button--ink:hover {
+  background: transparent;
+  border-color: var(--background);
+  color: var(--background);
+}
+
+/* The shared accent focus ring is red-on-red here; ink keeps it visible. */
+.text-button--ink:focus-visible {
+  outline-color: var(--background);
+}
+
+/* Quest cards. */
+.quest-card {
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.quest-card:hover {
+  background: var(--panel-strong);
+  border-color: var(--border-strong);
+}
+
+/* Terminal prompt input + blinking cursor. */
+.term-input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  caret-color: var(--accent);
+}
+
+.term-input::placeholder {
+  color: var(--muted);
+}
+
+.term-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.term-cursor {
+  animation: term-blink 1.1s steps(2, start) infinite;
+}
+
+@keyframes term-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+  }
+
+  .scroll-progress {
+    display: none;
+  }
+}

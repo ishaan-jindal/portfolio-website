@@ -20,10 +20,12 @@ export function ClipReveal({
   scroll?: boolean;
 }) {
   const reduce = useReducedMotion();
+  // initial must match SSR (server never knows reduce) — skip motion via
+  // zero duration instead, or hydration mismatches under reduced motion.
   const inner = (
     <motion.span
       className="block will-change-transform"
-      initial={reduce ? false : { y: "102%" }}
+      initial={{ y: "102%" }}
       {...(scroll
         ? {
             whileInView: { y: "0%" },
@@ -56,7 +58,7 @@ export function Rise({
   const reduce = useReducedMotion();
   return (
     <motion.div
-      initial={reduce ? false : { opacity: 0, y: 8 }}
+      initial={{ opacity: 0, y: 8 }}
       {...(scroll
         ? {
             whileInView: { opacity: 1, y: 0 },
@@ -94,9 +96,7 @@ export function DrawRule({
       style={{
         transformOrigin: horizontal ? "left center" : "center top",
       }}
-      initial={
-        reduce ? false : horizontal ? { scaleX: 0 } : { scaleY: 0 }
-      }
+      initial={horizontal ? { scaleX: 0 } : { scaleY: 0 }}
       whileInView={horizontal ? { scaleX: 1 } : { scaleY: 1 }}
       viewport={{ once: true, margin: "-5% 0px" }}
       transition={{ duration: reduce ? 0 : 0.5, delay, ease: EASE }}
@@ -128,12 +128,17 @@ export function Stagger({
   return (
     <M
       className={className}
-      initial={reduce ? false : "hidden"}
+      initial="hidden"
       whileInView="show"
       viewport={{ once: true, margin: "-10% 0px" }}
       variants={{
         hidden: {},
-        show: { transition: { staggerChildren: gap, delayChildren: delay } },
+        show: {
+          transition: {
+            staggerChildren: reduce ? 0 : gap,
+            delayChildren: reduce ? 0 : delay,
+          },
+        },
       }}
       {...rest}
     >
@@ -156,19 +161,14 @@ export function StaggerItem({
   return (
     <M
       className={className}
-      initial={reduce ? false : undefined}
-      variants={
-        reduce
-          ? undefined
-          : {
-              hidden: { opacity: 0, y: 8 },
-              show: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: 0.45, ease: EASE },
-              },
-            }
-      }
+      variants={{
+        hidden: { opacity: 0, y: 8 },
+        show: {
+          opacity: 1,
+          y: 0,
+          transition: { duration: reduce ? 0 : 0.45, ease: EASE },
+        },
+      }}
     >
       {children}
     </M>

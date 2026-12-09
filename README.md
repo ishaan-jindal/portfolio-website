@@ -9,17 +9,17 @@ Live at → [ishaanjindal.tech](https://ishaanjindal.tech)
 ## Try it in your terminal
 
 ```bash
-curl ishaanjindal.tech
+curl https://ishaanjindal.tech
 ```
 
 The site detects terminal clients (`curl`, `wget`, `httpie`) and returns ANSI-colored ASCII output instead of HTML.
 
 ```bash
-curl ishaanjindal.tech              # home — banner + bio + links
-curl ishaanjindal.tech/about        # about — skills, philosophy
-curl ishaanjindal.tech/projects     # projects — full project list
-curl ishaanjindal.tech/contact      # contact — reach out
-curl ishaanjindal.tech/anything     # unknown paths redirect to home
+curl https://ishaanjindal.tech              # home — banner + bio + links
+curl https://ishaanjindal.tech/about        # about — skills, philosophy
+curl https://ishaanjindal.tech/projects     # projects — full project list
+curl https://ishaanjindal.tech/contact      # contact — reach out
+curl https://ishaanjindal.tech/anything     # unknown paths redirect to home
 ```
 
 Browsers hitting `/about`, `/projects`, or `/contact` are redirected to the corresponding section on the SPA. Any other unknown path (browser or terminal) redirects to `/`.
@@ -33,15 +33,19 @@ Browsers hitting `/about`, `/projects`, or `/contact` are redirected to the corr
 | Framework | Next.js 16 (App Router, Turbopack) |
 | Language | TypeScript |
 | Styling | Tailwind CSS v4 |
-| Animations | Framer Motion (header menu, project modal only) |
+| Animations | Framer Motion (scroll reveals, header menu, project modal, terminal) |
 | Fonts | Inter Tight (display) + Geist Mono (labels) |
 | Icons | Cat mark — `favicon.ico` (16/32/48), `icon-192/512.png`, `apple-touch-icon.png`, sourced from `public/mascot.jpg` |
 
 ## Features
 
-- **Hero** — numbered `01/04` index label, oversized uppercase name with single red accent, statement + quote column
-- **Projects** — numbered index rows (number, title, tags, category, arrow) with detail modal
-- **Skills / Contact** — ruled definition-list band (`03/04`, `04/04`) with direct links, no forms
+- **Hero** — numbered `01/06` index label, oversized uppercase name with single red accent, red poster statement column, rotating tech quote, CLI-mirrored status strip
+- **Marquee / stats bands** — BUILD / DEPLOY / AUTOMATE / REPEAT loop and honest counts derived from `data/*.json`
+- **Projects** — numbered index rows (number, title, tags, category, arrow) with detail modal and a sticky hover/focus preview panel
+- **Terminal** — interactive window playing the real CLI output (`whoami`, `projects`, `contact`, `tea`, `cat`, `help`, `clear`), command buttons + typed input, static under reduced motion
+- **Mascot interlude** — `public/mascot.jpg` duotoned to the house red, full-bleed poster band
+- **Side quests** — the hidden layers surfaced: `/tea`, `/matrix`, Konami code, `curl` mode
+- **Skills / Contact** — ruled definition-list band (`05/06`, `06/06`) with direct links, no forms
 - **Resume** — downloadable PDF served from `/resume`
 - **CLI Mode** — full terminal portfolio via `curl` with ANSI colors, figlet banner, and per-page navigation
 - **Smart Routing** — middleware-based UA detection and browser redirects for clean URLs
@@ -81,8 +85,10 @@ app/
 │   │   └── contact/route.ts # GET /contact — contact info
 ├── components/
 │   ├── layout/              # Header (numbered nav, mobile menu), Footer
-│   ├── sections/            # HeroSection, ProjectsSection, SkillsSection, ContactSection
-│   └── utils/               # ProjectIndexRow, ProjectPreviewModal
+│   ├── sections/            # HeroSection, ProjectsSection, TerminalSection,
+│   │                        # QuestsSection, SkillsSection, ContactSection,
+│   │                        # MarqueeBand, StatsBand, MascotBand, QuoteBlock
+│   └── utils/               # ProjectIndexRow, ProjectPreviewModal, CopyButton, motion
 ├── lib/
 │   ├── is-cli.ts            # Shared terminal-UA detection
 │   ├── projects.ts          # Project data & types
@@ -93,7 +99,8 @@ app/
 └── page.tsx                 # Home page
 data/
 ├── projects.json            # Projects (title, category, stack, links) — edited by hand
-└── skills.json              # Skill groups shared by the web skills section and CLI /about
+├── skills.json              # Skill groups shared by the web skills section and CLI /about
+└── quotes.json              # Tech quotes rotated in the hero
 proxy.ts                     # UA detection, CLI rewrites, browser redirects, CSP nonces
 public/
 ├── mascot.jpg               # Cat illustration — source artwork for the icons and og.jpg
