@@ -64,8 +64,9 @@ const ContactSection = () => {
         </p>
       <h2 className="section-title mt-4">Get in touch</h2>
       <p className="mt-5 max-w-[34ch] text-sm leading-6 text-[var(--muted)]">
-        Open to internships, collaborations, and interesting projects. Reach me
-        directly — no forms, no spam folders.
+        I&apos;m open to internships, collaborations, and problems more
+        interesting than they look. Direct email, no forms. The cat handles
+        spam.
       </p>
 
       <ul className="mt-9 flex flex-col gap-5">

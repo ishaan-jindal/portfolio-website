@@ -7,7 +7,7 @@ const KONAMI_KEYS = ["↑", "↑", "↓", "↓", "←", "→", "←", "→", "B"
 const QUESTS = [
   {
     key: "/tea",
-    line: "A hidden tea room: ASCII kettle, house rules and a steep timer. Earl grey, no sugar, ever.",
+    line: "I built a tea room: ASCII kettle, house rules, and a steep timer. Earl grey, no sugar, ever.",
     action: (
       <Link href="/tea" prefetch={false} className="text-button">
         Enter /tea
@@ -16,7 +16,7 @@ const QUESTS = [
   },
   {
     key: "/matrix",
-    line: "ASCII rain over a fake mainframe log. The exploit fails — the firewall runs on tea.",
+    line: "I built a fake mainframe log under ASCII rain. The exploit fails because the firewall runs on tea.",
     action: (
       <Link href="/matrix" prefetch={false} className="text-button">
         Enter /matrix
@@ -25,7 +25,7 @@ const QUESTS = [
   },
   {
     key: "konami",
-    line: "The old code still works: type it anywhere outside inputs and the page rains ASCII. 1337, tea and sudo do smaller tricks.",
+    line: "I kept the old code working. Type it anywhere outside inputs and the page rains ASCII. 1337, tea, and sudo do smaller tricks.",
     action: (
       <p className="flex flex-wrap gap-1" aria-label="Up up down down left right left right B A">
         {KONAMI_KEYS.map((k, i) => (
@@ -41,7 +41,7 @@ const QUESTS = [
   },
   {
     key: "curl",
-    line: "Terminal user-agents get the whole site as ANSI text. Same words, zero HTML.",
+    line: "I serve the whole site as ANSI text to terminal clients. Same words, zero HTML.",
     action: <CopyButton text="curl https://ishaanjindal.tech" label="Copy command" />,
   },
 ];
@@ -57,16 +57,16 @@ const QuestsSection = () => (
             <span className="text-[var(--accent)]">04</span> / 06
           </p>
           <h2 className="section-title mt-4">
-            Off the
+            Side
             <br />
-            clock
+            quests
           </h2>
         </div>
       </Rise>
       <Rise scroll delay={0.1}>
         <p className="max-w-sm text-sm leading-6 text-[var(--soft)] lg:text-right">
-          Four hidden layers, all real. No signup, no tracking — just doors
-          left unlocked on purpose.
+          Four doors I left unlocked on purpose. No signup, no feed, no
+          algorithm. No final boss.
         </p>
       </Rise>
     </div>
@@ -87,7 +87,7 @@ const QuestsSection = () => (
 
     <p className="mt-6 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-[var(--muted)]">
       devtools spell: <span className="text-[var(--soft)]">__ishaan.help()</span>{" "}
-      — the console greets you too.
+      — I left a console greeting too.
     </p>
   </div>
 );

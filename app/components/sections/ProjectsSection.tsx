@@ -99,8 +99,9 @@ const ProjectsSection = ({ projects }: Props) => {
         <Rise scroll delay={0.1}>
           <div className="lg:max-w-sm lg:text-right">
             <p className="text-sm leading-6 text-[var(--soft)]">
-              Small tools. Bigger ideas.
-              <br />A collection of projects I&apos;ve built and contributed to.
+              Things I built because I wanted them to exist.
+              <br />
+              Some are tools, two are chat apps, one is a CSS crime scene.
             </p>
             <a
               href="https://github.com/ishaan-jindal?tab=repositories"

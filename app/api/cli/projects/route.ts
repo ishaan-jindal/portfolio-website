@@ -15,7 +15,7 @@ export function GET(req: NextRequest) {
     banner(),
     heading("Projects"),
     "",
-    `  ${muted("Projects that prioritize curiosity, iteration, and understanding over polish")}`,
+    `  ${muted("Things I built because I wanted them to exist. A few are still running.")}`,
     "",
     ...projects.flatMap((p) => {
       const lines: string[] = [];

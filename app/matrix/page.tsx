@@ -20,6 +20,11 @@ const LOG: { cmd?: string; out: string; tone?: "green" | "red" | "dim" }[] = [
     out: "ACCESS DENIED: firewall runs on tea. see /tea",
     tone: "red",
   },
+  {
+    cmd: "$ ps aux | grep cat",
+    out: "pid 1: sleeping on the warm server. do not kill.",
+    tone: "green",
+  },
   { cmd: "$ wake up, neo…", out: "the matrix has you. it renders in dark swiss, zero radius.", tone: "green" },
   { cmd: "$ knock, knock.", out: "the rabbit hole is one steep deep. ↓", tone: "dim" },
 ];

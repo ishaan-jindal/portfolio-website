@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Ishaan Jindal — Software Developer",
     short_name: "Ishaan Jindal",
     description:
-      "Software developer building terminal tools, mobile apps, web experiments, and the infrastructure behind them.",
+      "I build terminal tools, mobile apps, web experiments, and the infrastructure behind them.",
     start_url: "/",
     display: "standalone",
     background_color: "#0a0a0a",

@@ -1,22 +1,19 @@
-import { Suspense } from "react";
 import { ClipReveal, Rise } from "../utils/motion";
-import QuoteBlock, { QuoteContent } from "./QuoteBlock";
-import { getFallbackQuote } from "@/app/lib/quotes";
+import NoteBlock from "./NoteBlock";
 
 /* Status strip mirrors the CLI home labels (app/api/cli/route.ts). */
 const STATUS = [
   { key: "Location", value: "India" },
-  { key: "Status", value: "● Available for opportunities", live: true },
+  { key: "Status", value: "● Open to internships & interesting problems", live: true },
   { key: "Stack", value: "Go · TypeScript · Docker · Kubernetes · Terraform" },
   {
     key: "Focus",
-    value: "Apps, tools, web experiments, and the systems behind them",
+    value: "I build tools end to end: UI, API, and infrastructure",
   },
 ];
 
 const HeroSection = () => {
   const year = new Date().getFullYear();
-  const fallbackQuote = getFallbackQuote();
 
   return (
     <div className="flex flex-col">
@@ -46,21 +43,29 @@ const HeroSection = () => {
 
           <Rise delay={0.18}>
             <p className="mt-6 font-mono text-xs uppercase tracking-[0.3em] text-[var(--foreground)] sm:text-sm">
-              Software Developer &amp; Open-Source Contributor
+              Software developer · systems · terminals · cats
             </p>
           </Rise>
 
           <div className="mt-8 max-w-[58ch] space-y-4">
             <Rise delay={0.24}>
               <p className="text-base leading-7 text-[var(--soft)]">
-                I like building things — terminal tools, mobile apps, web
-                experiments, and the infrastructure that carries them.
+                I build small tools with sharp edges: terminal apps, mobile
+                clients, and the infrastructure that keeps them alive. Go and
+                TypeScript, mostly.
               </p>
             </Rise>
             <Rise delay={0.3}>
               <p className="text-sm leading-7 text-[var(--muted)]">
-                I care about software that stays simple, fast, and easy to
-                read. Most of what I make ends up open source.
+                I like boring infrastructure, reproducible deploys, and code
+                that reads like a person wrote it. Most of what I make ends up
+                open source.
+              </p>
+            </Rise>
+            <Rise delay={0.34}>
+              <p className="text-sm leading-7 text-[var(--muted)]">
+                Currently in my systems-programming training arc. The black cat
+                on the favicon supervises every diff.
               </p>
             </Rise>
           </div>
@@ -98,11 +103,11 @@ const HeroSection = () => {
           </Rise>
         </div>
 
-        {/* Statement + quote — red poster panel */}
+        {/* Statement + field note — red poster panel */}
         <div className="flex flex-col justify-between gap-10 bg-[var(--accent)] p-6 text-[var(--background)] sm:p-8 lg:ml-14 lg:p-10">
           <p className="text-2xl font-semibold uppercase leading-[1.08] tracking-[-0.02em] sm:text-3xl lg:text-4xl">
             <ClipReveal delay={0.1}>
-              <span className="block">Build</span>
+              <span className="block">I build</span>
             </ClipReveal>
             <ClipReveal delay={0.16}>
               <span className="block">systems</span>
@@ -117,17 +122,7 @@ const HeroSection = () => {
 
           <Rise delay={0.4}>
             <div className="lg:text-right">
-              <Suspense
-                fallback={
-                  <QuoteContent
-                    text={fallbackQuote.text}
-                    author={fallbackQuote.author}
-                    ink
-                  />
-                }
-              >
-                <QuoteBlock ink />
-              </Suspense>
+              <NoteBlock ink />
               <div
                 className="mt-4 hidden h-px w-16 bg-[rgba(10,10,10,0.4)] lg:ml-auto lg:block"
                 aria-hidden="true"

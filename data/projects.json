@@ -5,7 +5,7 @@
     "shortTitle": "Sandboxed execution",
     "asciiLabel": "[RX]",
     "category": "Developer Tool",
-    "description": "Secure, isolated code execution service with JWT authentication, user-based rate limiting, Docker + gVisor sandbox, and comprehensive monitoring.",
+    "description": "I built a sandbox that runs untrusted code without letting it touch the host: JWT auth, per-user rate limits, Docker + gVisor isolation, and Prometheus metrics.",
     "stack": [
       "Node.js",
       "Docker",
@@ -14,19 +14,20 @@
       "Prometheus"
     ],
     "highlights": [
-      "Isolated runtime for untrusted code",
-      "Rate limits and token-based access",
-      "Monitoring-oriented backend architecture"
+      "Runs untrusted code in gVisor, not on my machine",
+      "Tokens and per-user rate limits",
+      "Prometheus metrics from day one"
     ],
     "githubLink": "https://github.com/ishaan-jindal/runnix",
     "liveLink": "https://runnix.xyz"
   },
   {
+    "id": "termchat",
     "title": "Termchat",
-    "shortTitle": "Anonymous terminal chatrooms",
+    "shortTitle": "Anonymous terminal chat",
     "asciiLabel": "[TC]",
     "category": "Communication",
-    "description": "Minimal anonymous terminal chatrooms built for quick collaboration, debugging sessions, pair programming, temporary communities, and realtime internet-native communication directly from the terminal. No signup, no browser tabs, just one command to create or join a room instantly.",
+    "description": "I wanted chatrooms I could open from a terminal with zero signup, so I built them. Create or join a room in one command and talk over Go, WebSockets, and a single binary.",
     "stack": [
       "Go",
       "TUI",
@@ -36,33 +37,31 @@
       "Caddy"
     ],
     "highlights": [
-      "Anonymous ephemeral chat rooms",
-      "Zero account creation",
-      "Modern terminal-native UI",
-      "Linux/macOS/Windows/Termux compatible",
-      "GitHub Releases binary delivery"
+      "One command to create or join a room",
+      "No accounts, no browser tabs",
+      "Single binary for Linux, macOS, Windows, and Termux",
+      "TUI built for a shell"
     ],
     "githubLink": "https://github.com/ishaan-jindal/termchat",
-    "liveLink": "https://termchat.sacred99.online",
-    "id": "termchat"
+    "liveLink": "https://termchat.sacred99.online"
   },
   {
     "id": "termchat-mobile",
     "title": "Termchat Mobile",
-    "shortTitle": "Anonymous chatrooms on mobile",
+    "shortTitle": "Termchat in your pocket",
     "asciiLabel": "[TM]",
     "category": "Mobile",
-    "description": "Mobile companion for termchat — join anonymous terminal chatrooms seamlessly from your phone. Currently in closed beta on Google Play.",
+    "description": "The Android client I built so termchat works away from the keyboard. Same anonymous rooms, Flutter UI, currently in closed beta on Google Play.",
     "stack": [
       "Flutter",
       "Dart",
       "WebSockets"
     ],
     "highlights": [
-      "Seamless termchat integration",
-      "Anonymous ephemeral chat",
-      "Cross-platform mobile client",
-      "Google Play closed beta"
+      "Same rooms as the terminal client",
+      "No signup, no history you didn't ask for",
+      "Flutter client for Android",
+      "Closed beta on Google Play"
     ],
     "githubLink": "https://github.com/ishaan-jindal/termchat-mobile",
     "liveLink": "https://play.google.com/store/apps/details?id=tech.ishaanjindal.termchat",
@@ -71,10 +70,10 @@
   {
     "id": "swift-write",
     "title": "SwiftWrite",
-    "shortTitle": "Local writing desk",
+    "shortTitle": "Local-first writing desk",
     "asciiLabel": "[SW]",
     "category": "Productivity",
-    "description": "Local-first, cross-platform Flutter writing app with Markdown support, optional cloud sync, and code execution.",
+    "description": "A writing app I built for my own notes: Markdown, local-first storage, optional sync, and a code runner for when a note becomes a scratchpad. Flutter and BLoC.",
     "stack": [
       "Flutter",
       "BLoC",
@@ -83,9 +82,10 @@
       "Sync"
     ],
     "highlights": [
-      "Markdown-first writing workflow",
-      "Hybrid notes and todo editing",
-      "Optional sync without giving up local control"
+      "Markdown-first, keyboard-friendly",
+      "Local storage is the source of truth",
+      "Optional sync, never required",
+      "Run code without leaving the note"
     ],
     "githubLink": "https://github.com/ishaan-jindal/SwiftWrite"
   },
@@ -95,7 +95,7 @@
     "shortTitle": "Club ops app",
     "asciiLabel": "[WD]",
     "category": "Application",
-    "description": "A full-stack club management application for coordinating members, events, and internal updates without burying the simple workflows.",
+    "description": "A club management app I built with Android Club VITC: members, events, and updates without a spreadsheet graveyard. Flutter and Supabase.",
     "stack": [
       "Flutter",
       "Supabase",
@@ -103,9 +103,9 @@
       "Auth"
     ],
     "highlights": [
-      "Cross-platform app structure",
-      "Member and event management flows",
-      "Backend-backed state and authentication"
+      "Member and event flows that stay out of the way",
+      "Auth and state backed by Supabase",
+      "Cross-platform Flutter client"
     ],
     "githubLink": "https://github.com/Android-Club-VITC/WeDroid",
     "liveLink": "https://wedroid.sacred99.online/"
@@ -113,10 +113,10 @@
   {
     "id": "steal-css",
     "title": "Steal CSS",
-    "shortTitle": "Style mutation tool",
+    "shortTitle": "CSS remix experiment",
     "asciiLabel": "[SC]",
     "category": "Experiment",
-    "description": "A browser-facing experiment that extracts a page's styling, mutates it into a stranger design language, and shows the transformed result.",
+    "description": "A weekend experiment I built: point it at a page, pull the CSS apart, mutate the design language, and hand back something stranger. Node, Puppeteer, MongoDB.",
     "stack": [
       "Node.js",
       "Express",
@@ -125,9 +125,9 @@
       "JavaScript"
     ],
     "highlights": [
-      "Fetches and transforms remote stylesheets",
-      "Turns static CSS into a playful design remix",
-      "Ships with a live public demo"
+      "Pulls remote stylesheets apart",
+      "Mutates the page into a stranger design language",
+      "Live demo, because it's more fun that way"
     ],
     "githubLink": "https://github.com/ishaan-jindal/steal-css",
     "liveLink": "https://steal-css.sacred99.online/"

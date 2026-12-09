@@ -19,9 +19,9 @@ const MascotBand = () => (
           then steep it.
         </h2>
         <p className="mt-6 max-w-[46ch] text-sm leading-7 text-[rgba(10,10,10,0.8)]">
-          One black cat, one red field — the mark behind the favicon, the app
-          icons and the social card. Duotoned here to the house red; the
-          original lives at{" "}
+          I put one black cat on one red field. It&apos;s the mark behind the
+          favicon, the app icons, and the social card. Nine lives, one deploy
+          pipeline. The original lives at{" "}
           <span className="font-mono text-[0.8125rem]">/mascot.jpg</span>.
         </p>
         <Link href="/tea" prefetch={false} className="text-button text-button--ink mt-8">

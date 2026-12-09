@@ -29,7 +29,13 @@ const CUP = `      ~   ~   ~
       '-------'
         |___|`;
 
-const COMMANDS = ["whoami", "projects", "contact", "tea", "help", "clear"];
+const CAT = [
+  "    /\\_/\\",
+  "   ( o.o )",
+  "    > ^ <",
+].join("\n");
+
+const COMMANDS = ["whoami", "projects", "contact", "tea", "cat", "help", "clear"];
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -37,7 +43,7 @@ const BOOT: Entry = {
   id: 0,
   cmd: null,
   lines: [
-    { text: "guest session opened — type a command or pick one below.", tone: "muted" },
+    { text: "guest session opened. type a command or pick one below. the cat is watching.", tone: "muted" },
   ],
 };
 
@@ -57,11 +63,11 @@ const TerminalSection = ({ projects }: { projects: Project[] }) => {
       switch (cmd) {
         case "whoami":
           return [
-            { text: "ishaan jindal — software developer (india)", tone: "head" },
+            { text: "I'm Ishaan Jindal. I build terminals, apps, and the systems under them.", tone: "head" },
             { text: "Location   India", tone: "key" },
             { text: "Stack      Go · TypeScript · Docker · Kubernetes · Terraform", tone: "key" },
-            { text: "Focus      Apps, tools, web experiments, and the systems behind them", tone: "key" },
-            { text: "Status     ● Available for opportunities", tone: "link" },
+            { text: "Focus      I build tools end to end: UI, API, and infrastructure", tone: "key" },
+            { text: "Status     ● Open to internships & interesting problems", tone: "link" },
           ];
         case "projects":
           return [
@@ -74,13 +80,13 @@ const TerminalSection = ({ projects }: { projects: Project[] }) => {
         case "contact":
           return [
             { text: "Contact", tone: "head" },
-            { text: "I'm open to internships, collaborations, and projects" },
-            { text: "where thoughtful engineering matters." },
+            { text: "I'm open to internships, collaborations, and problems" },
+            { text: "more interesting than they look." },
             { text: "Email      ishaanjindal2006@gmail.com", tone: "link" },
             { text: "GitHub     https://github.com/ishaan-jindal", tone: "link" },
             { text: "LinkedIn   https://linkedin.com/in/jindal-ishaan", tone: "link" },
             { text: "X          https://x.com/Ishaan1899", tone: "link" },
-            { text: "Subject: Let's build something", tone: "muted" },
+            { text: "I read every email. The cat filters the spam.", tone: "muted" },
           ];
         case "tea":
           return [
@@ -89,7 +95,13 @@ const TerminalSection = ({ projects }: { projects: Project[] }) => {
             { text: "01 / earl grey. no sugar. ever.", tone: "muted" },
             { text: "02 / tabs over spaces. fight us.", tone: "muted" },
             { text: "03 / ship it, then steep it.", tone: "muted" },
+            { text: "04 / do not wake the cat.", tone: "muted" },
             { text: "→ /tea — the steep timer lives there", tone: "link" },
+          ];
+        case "cat":
+          return [
+            ...CAT.split("\n").map((text) => ({ text })),
+            { text: "the house cat. nine lives, one deploy pipeline.", tone: "muted" },
           ];
         case "help":
           return [
@@ -98,6 +110,7 @@ const TerminalSection = ({ projects }: { projects: Project[] }) => {
             { text: "  projects  the indexed build list", tone: "muted" },
             { text: "  contact   reach out directly", tone: "muted" },
             { text: "  tea       brew a cup, read the house rules", tone: "muted" },
+            { text: "  cat       wake the house cat", tone: "muted" },
             { text: "  clear     wipe the transcript", tone: "muted" },
             { text: "the real thing: curl https://ishaanjindal.tech", tone: "accent" },
           ];

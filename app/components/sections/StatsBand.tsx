@@ -11,9 +11,9 @@ type Props = {
 const StatsBand = ({ projects, tools, groups, quests }: Props) => {
   const stats = [
     { value: projects, label: "Projects" },
-    { value: tools, label: "Tools & languages" },
+    { value: tools, label: "Tools I use" },
     { value: groups, label: "Skill groups" },
-    { value: quests, label: "Hidden modes" },
+    { value: quests, label: "Side quests" },
   ];
 
   return (

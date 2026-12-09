@@ -12,7 +12,7 @@ const Footer = () => {
           <span>© {year} Ishaan Jindal. All rights reserved.</span>
 
           <span className="flex items-center gap-2">
-            Built with HTML, CSS and a lot of
+            I built this by hand. The cat supervised.
             <span className="text-[var(--accent)]" aria-hidden="true">
               &gt;_
             </span>
