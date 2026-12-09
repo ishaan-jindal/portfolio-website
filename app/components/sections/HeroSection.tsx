@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import { ClipReveal, Rise } from "../utils/motion";
-import NoteBlock from "./NoteBlock";
+import QuoteBlock, { QuoteContent } from "./QuoteBlock";
+import { getFallbackQuote } from "@/app/lib/quotes";
 
 /* Status strip mirrors the CLI home labels (app/api/cli/route.ts). */
 const STATUS = [
@@ -14,6 +16,7 @@ const STATUS = [
 
 const HeroSection = () => {
   const year = new Date().getFullYear();
+  const fallbackQuote = getFallbackQuote();
 
   return (
     <div className="flex flex-col">
@@ -103,7 +106,7 @@ const HeroSection = () => {
           </Rise>
         </div>
 
-        {/* Statement + field note — red poster panel */}
+        {/* Statement + quote — red poster panel */}
         <div className="flex flex-col justify-between gap-10 bg-[var(--accent)] p-6 text-[var(--background)] sm:p-8 lg:ml-14 lg:p-10">
           <p className="text-2xl font-semibold uppercase leading-[1.08] tracking-[-0.02em] sm:text-3xl lg:text-4xl">
             <ClipReveal delay={0.1}>
@@ -122,7 +125,17 @@ const HeroSection = () => {
 
           <Rise delay={0.4}>
             <div className="lg:text-right">
-              <NoteBlock ink />
+              <Suspense
+                fallback={
+                  <QuoteContent
+                    text={fallbackQuote.text}
+                    author={fallbackQuote.author}
+                    ink
+                  />
+                }
+              >
+                <QuoteBlock ink />
+              </Suspense>
               <div
                 className="mt-4 hidden h-px w-16 bg-[rgba(10,10,10,0.4)] lg:ml-auto lg:block"
                 aria-hidden="true"

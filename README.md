@@ -39,7 +39,7 @@ Browsers hitting `/about`, `/projects`, or `/contact` are redirected to the corr
 
 ## Features
 
-- **Hero** — numbered `01/06` index label, oversized uppercase name with single red accent, red poster statement column, rotating field note, CLI-mirrored status strip
+- **Hero** — numbered `01/06` index label, oversized uppercase name with single red accent, red poster statement column, rotating tech quote, CLI-mirrored status strip
 - **Marquee / stats bands** — BUILD / DEPLOY / AUTOMATE / REPEAT loop and honest counts derived from `data/*.json`
 - **Projects** — numbered index rows (number, title, tags, category, arrow) with detail modal and a sticky hover/focus preview panel
 - **Terminal** — interactive window playing the real CLI output (`whoami`, `projects`, `contact`, `tea`, `cat`, `help`, `clear`), command buttons + typed input, static under reduced motion
@@ -87,20 +87,20 @@ app/
 │   ├── layout/              # Header (numbered nav, mobile menu), Footer
 │   ├── sections/            # HeroSection, ProjectsSection, TerminalSection,
 │   │                        # QuestsSection, SkillsSection, ContactSection,
-│   │                        # MarqueeBand, StatsBand, MascotBand, NoteBlock
+│   │                        # MarqueeBand, StatsBand, MascotBand, QuoteBlock
 │   └── utils/               # ProjectIndexRow, ProjectPreviewModal, CopyButton, motion
 ├── lib/
 │   ├── is-cli.ts            # Shared terminal-UA detection
 │   ├── projects.ts          # Project data & types
 │   ├── skills.ts            # Skill-group data & types
-│   └── notes.ts             # Local first-person field notes (data/notes.json)
+│   └── quotes.ts            # Local quote pool (data/quotes.json)
 ├── globals.css              # Design tokens, component styles, responsive rules
 ├── layout.tsx               # Root layout & metadata
 └── page.tsx                 # Home page
 data/
 ├── projects.json            # Projects (title, category, stack, links) — edited by hand
 ├── skills.json              # Skill groups shared by the web skills section and CLI /about
-└── notes.json               # First-person field notes rotated in the hero
+└── quotes.json              # Tech quotes rotated in the hero
 proxy.ts                     # UA detection, CLI rewrites, browser redirects, CSP nonces
 public/
 ├── mascot.jpg               # Cat illustration — source artwork for the icons and og.jpg
