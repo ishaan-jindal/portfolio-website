@@ -995,6 +995,11 @@ body:has(.admin-dashboard-wrapper) main {
   color: var(--background);
 }
 
+/* The shared accent focus ring is red-on-red here; ink keeps it visible. */
+.text-button--ink:focus-visible {
+  outline-color: var(--background);
+}
+
 /* Quest cards. */
 .quest-card {
   transition: background-color 180ms ease, border-color 180ms ease;
