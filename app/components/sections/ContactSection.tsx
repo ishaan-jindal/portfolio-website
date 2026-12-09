@@ -58,9 +58,9 @@ const ContactSection = () => {
       <div>
         <p className="eyebrow">
           <span className="text-[var(--accent)]">
-            {String(4).padStart(2, "0")}
+            {String(6).padStart(2, "0")}
           </span>{" "}
-          / 04
+          / 06
         </p>
       <h2 className="section-title mt-4">Get in touch</h2>
       <p className="mt-5 max-w-[34ch] text-sm leading-6 text-[var(--muted)]">

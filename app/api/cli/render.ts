@@ -56,9 +56,9 @@ export function nav(): string {
   return [
     "",
     divider(),
-    `  ${muted("Navigate:")}  ${accent("curl")} ${link("ishaanjindal.tech")}${muted("/about")}`,
-    `              ${accent("curl")} ${link("ishaanjindal.tech")}${muted("/projects")}`,
-    `              ${accent("curl")} ${link("ishaanjindal.tech")}${muted("/contact")}`,
+    `  ${muted("Navigate:")}  ${accent("curl")} ${link("https://ishaanjindal.tech")}${muted("/about")}`,
+    `              ${accent("curl")} ${link("https://ishaanjindal.tech")}${muted("/projects")}`,
+    `              ${accent("curl")} ${link("https://ishaanjindal.tech")}${muted("/contact")}`,
     divider(),
     "",
   ].join("\n");

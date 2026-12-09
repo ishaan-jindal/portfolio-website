@@ -85,7 +85,7 @@ export default function MatrixPage() {
           </Link>
           . tip for terminal natives:{" "}
           <span className="text-[var(--foreground)]">
-            curl ishaanjindal.tech/matrix
+            curl https://ishaanjindal.tech/matrix
           </span>
         </p>
       </div>

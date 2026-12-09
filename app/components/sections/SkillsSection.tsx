@@ -10,9 +10,9 @@ const SkillsSection = () => {
         <div>
           <p className="eyebrow">
             <span className="text-[var(--accent)]">
-              {String(3).padStart(2, "0")}
+              {String(5).padStart(2, "0")}
             </span>{" "}
-            / 04
+            / 06
           </p>
           <h2 className="section-title mt-4">Skills</h2>
           <p className="mt-5 max-w-[26ch] text-sm leading-6 text-[var(--muted)]">

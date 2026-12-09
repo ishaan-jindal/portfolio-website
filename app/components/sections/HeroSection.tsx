@@ -1,7 +1,18 @@
 import { Suspense } from "react";
-import { ClipReveal, Rise, DrawRule } from "../utils/motion";
+import { ClipReveal, Rise } from "../utils/motion";
 import QuoteBlock, { QuoteContent } from "./QuoteBlock";
 import { getFallbackQuote } from "@/app/lib/quotes";
+
+/* Status strip mirrors the CLI home labels (app/api/cli/route.ts). */
+const STATUS = [
+  { key: "Location", value: "India" },
+  { key: "Status", value: "● Available for opportunities", live: true },
+  { key: "Stack", value: "Go · TypeScript · Docker · Kubernetes · Terraform" },
+  {
+    key: "Focus",
+    value: "Apps, tools, web experiments, and the systems behind them",
+  },
+];
 
 const HeroSection = () => {
   const year = new Date().getFullYear();
@@ -14,9 +25,11 @@ const HeroSection = () => {
           <span className="text-[var(--accent)]">
             {String(1).padStart(2, "0")}
           </span>{" "}
-          / 04
+          / 06
         </p>
-        <p className="eyebrow">[ {year} ]</p>
+        <p className="eyebrow">
+          [ {year} ] <span className="text-[var(--muted)]">· v2.6.0</span>
+        </p>
       </div>
 
       <div className="mt-8 grid gap-12 lg:mt-10 lg:grid-cols-[1.35fr_1fr] lg:gap-0">
@@ -85,9 +98,9 @@ const HeroSection = () => {
           </Rise>
         </div>
 
-        {/* Statement + quote */}
-        <div className="flex flex-col justify-between gap-14 border-t border-[var(--border)] pt-8 lg:border-t-0 lg:border-l lg:pt-1 lg:pl-14">
-          <p className="text-2xl font-semibold uppercase leading-[1.08] tracking-[-0.02em] text-[var(--foreground)] sm:text-3xl lg:text-4xl">
+        {/* Statement + quote — red poster panel */}
+        <div className="flex flex-col justify-between gap-10 bg-[var(--accent)] p-6 text-[var(--background)] sm:p-8 lg:ml-14 lg:p-10">
+          <p className="text-2xl font-semibold uppercase leading-[1.08] tracking-[-0.02em] sm:text-3xl lg:text-4xl">
             <ClipReveal delay={0.1}>
               <span className="block">Build</span>
             </ClipReveal>
@@ -109,20 +122,38 @@ const HeroSection = () => {
                   <QuoteContent
                     text={fallbackQuote.text}
                     author={fallbackQuote.author}
+                    ink
                   />
                 }
               >
-                <QuoteBlock />
+                <QuoteBlock ink />
               </Suspense>
-              <div className="mt-3 hidden justify-end lg:flex" aria-hidden="true">
-                <div className="w-16">
-                  <DrawRule delay={0.55} accent />
-                </div>
-              </div>
+              <div
+                className="mt-4 hidden h-px w-16 bg-[rgba(10,10,10,0.4)] lg:ml-auto lg:block"
+                aria-hidden="true"
+              />
             </div>
           </Rise>
         </div>
       </div>
+
+      {/* Status strip */}
+      <Rise delay={0.45}>
+        <dl className="mt-12 grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-4">
+          {STATUS.map((cell) => (
+            <div key={cell.key} className="bg-[var(--background)] px-5 py-4">
+              <dt className="eyebrow">{cell.key}</dt>
+              <dd
+                className={`mt-2 font-mono text-xs leading-5 ${
+                  cell.live ? "text-[var(--accent-2)]" : "text-[var(--soft)]"
+                }`}
+              >
+                {cell.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Rise>
     </div>
   );
 };

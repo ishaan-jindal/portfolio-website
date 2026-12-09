@@ -82,8 +82,16 @@ export async function proxy(req: NextRequest) {
   }
 
   // Unknown paths → redirect to home (browsers and CLI alike);
-  // dynamic project pages under /projects/ pass through
-  if (!KNOWN_ROUTES.has(pathname) && !pathname.startsWith("/projects/")) {
+  // dynamic project pages under /projects/ pass through.
+  // Hidden rooms are browser-known only: terminal clients keep the old
+  // "unknown path → home ANSI" behaviour.
+  const browserKnown =
+    !isCLI && (pathname === "/tea" || pathname === "/matrix");
+  if (
+    !KNOWN_ROUTES.has(pathname) &&
+    !pathname.startsWith("/projects/") &&
+    !browserKnown
+  ) {
     const url = req.nextUrl.clone();
     url.pathname = "/";
     return withSecurityHeaders(NextResponse.redirect(url, 308), csp);

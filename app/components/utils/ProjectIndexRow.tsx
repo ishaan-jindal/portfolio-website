@@ -6,10 +6,17 @@ type Props = {
   project: Project;
   index: number;
   onClick: () => void;
+  onPreview?: () => void;
 };
 
-const ProjectIndexRow = ({ project, index, onClick }: Props) => (
-  <button type="button" onClick={onClick} className="index-row">
+const ProjectIndexRow = ({ project, index, onClick, onPreview }: Props) => (
+  <button
+    type="button"
+    onClick={onClick}
+    onMouseEnter={onPreview}
+    onFocus={onPreview}
+    className="index-row"
+  >
     <span className="index-row__num" aria-hidden="true">
       {String(index + 1).padStart(2, "0")}
     </span>

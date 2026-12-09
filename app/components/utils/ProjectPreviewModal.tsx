@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import type { Project } from "@/app/lib/projects";
 import { Stagger, StaggerItem } from "./motion";
@@ -24,7 +25,8 @@ const ProjectPreviewModal: React.FC<Props> = ({ project, onClose }) => {
       .querySelector<HTMLElement>("[data-autofocus]")
       ?.focus({ preventScroll: true });
     return () => {
-      if (dialog.open) dialog.close();
+      // No dialog.close() here: under Strict Mode the effect re-runs and a
+      // cleanup close would fire onClose, tearing the modal down immediately.
       (prevFocus.current as HTMLElement | null)?.focus?.();
     };
   }, []);
@@ -76,7 +78,7 @@ const ProjectPreviewModal: React.FC<Props> = ({ project, onClose }) => {
                   id="project-modal-title"
                   tabIndex={-1}
                   data-autofocus
-                  className="mt-3 text-2xl font-bold uppercase tracking-[-0.02em] text-[var(--foreground)] sm:text-3xl"
+                  className="mt-3 text-2xl font-bold uppercase tracking-[-0.02em] text-[var(--foreground)] outline-none sm:text-3xl"
                 >
                   {project.title}
                 </h3>
@@ -162,6 +164,13 @@ const ProjectPreviewModal: React.FC<Props> = ({ project, onClose }) => {
                   Become a Tester
                 </a>
               )}
+              <Link
+                href={`/projects/${project.id}`}
+                prefetch={false}
+                className="text-button"
+              >
+                Full page <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </StaggerItem>
         </Stagger>
