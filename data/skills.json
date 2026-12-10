@@ -17,11 +17,11 @@
   },
   {
     "label": "Observability",
-    "items": ["Prometheus", "Grafana", "Redis"]
+    "items": ["Prometheus", "Grafana"]
   },
   {
     "label": "Databases",
-    "items": ["PostgreSQL", "MongoDB", "Firebase"]
+    "items": ["PostgreSQL", "MongoDB", "Redis", "Firebase"]
   },
   {
     "label": "Web / Backend",
