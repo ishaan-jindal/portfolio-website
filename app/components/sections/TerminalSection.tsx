@@ -311,7 +311,7 @@ const TerminalSection = ({ projects }: { projects: Project[] }) => {
           </div>
 
           <form
-            className="flex items-center gap-2 border-t border-[var(--border)] px-4 py-3 sm:px-5"
+            className="flex items-center gap-2 border-t border-[var(--border)] px-4 py-3 transition-colors focus-within:bg-[rgba(255,255,255,0.03)] sm:px-5"
             onSubmit={(e) => {
               e.preventDefault();
               execute(input);
@@ -321,22 +321,22 @@ const TerminalSection = ({ projects }: { projects: Project[] }) => {
             <label htmlFor="term-input" className="sr-only">
               Terminal command
             </label>
-            <span aria-hidden="true" className="font-mono text-xs text-[var(--accent)]">
-              guest@ishaanjindal.tech:~$
+            <span aria-hidden="true" className="shrink-0 font-mono text-xs text-[var(--accent)]">
+              $
             </span>
             <input
               id="term-input"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={onKeyDown}
-              className="term-input font-mono text-base sm:text-xs"
-              placeholder="help"
+              className="term-input min-w-0 flex-1 font-mono text-base sm:text-xs"
+              placeholder="type help"
               autoComplete="off"
+              autoCapitalize="none"
+              autoCorrect="off"
+              enterKeyHint="send"
               spellCheck={false}
             />
-            <span aria-hidden="true" className="term-cursor font-mono text-xs text-[var(--accent)]">
-              ▊
-            </span>
           </form>
 
           <div className="flex flex-wrap gap-2 border-t border-[var(--border)] px-4 py-4 sm:px-5">
