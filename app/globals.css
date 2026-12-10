@@ -417,7 +417,10 @@ h6 {
 .nav-link:focus-visible,
 .contact-link:focus-visible,
 .text-button:focus-visible,
-.text-input:focus-visible {
+.text-input:focus-visible,
+header a:focus-visible,
+header button:focus-visible,
+.mobile-menu-panel button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
