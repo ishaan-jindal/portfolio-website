@@ -7,9 +7,11 @@ export type Project = {
   shortTitle: string;
   asciiLabel: string;
   category: string;
+  discipline: string;
   description: string;
   stack: string[];
   highlights: string[];
+  architecture?: string[];
   githubLink?: string;
   liveLink?: string;
   testerLink?: string;

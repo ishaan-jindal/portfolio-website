@@ -5,6 +5,7 @@
     "shortTitle": "Sandboxed execution",
     "asciiLabel": "[RX]",
     "category": "Developer Tool",
+    "discipline": "Infrastructure & security",
     "description": "I built a sandbox that runs untrusted code without letting it touch the host: JWT auth, per-user rate limits, Docker + gVisor isolation, and Prometheus metrics.",
     "stack": [
       "Node.js",
@@ -18,6 +19,18 @@
       "Tokens and per-user rate limits",
       "Prometheus metrics from day one"
     ],
+    "architecture": [
+      "  client",
+      "    │  JWT",
+      "    ▼",
+      "  API (Node.js) ── per-user rate limit",
+      "    │  spawn",
+      "    ▼",
+      "  Docker + gVisor sandbox  ◄── untrusted code",
+      "    │",
+      "    ▼",
+      "  Prometheus metrics"
+    ],
     "githubLink": "https://github.com/ishaan-jindal/runnix",
     "liveLink": "https://runnix.xyz"
   },
@@ -27,6 +40,7 @@
     "shortTitle": "Anonymous terminal chat",
     "asciiLabel": "[TC]",
     "category": "Communication",
+    "discipline": "Systems & networking",
     "description": "I wanted chatrooms I could open from a terminal with zero signup, so I built them. Create or join a room in one command and talk over Go, WebSockets, and a single binary.",
     "stack": [
       "Go",
@@ -51,6 +65,7 @@
     "shortTitle": "LLM boss battler",
     "asciiLabel": "[BvY]",
     "category": "Game",
+    "discipline": "Game dev · LLM",
     "description": "A pixel-dungeon boss battler I built against an LLM that learns my habits across runs. One transforming boss, telegraphed windups, and 93 tests.",
     "stack": [
       "Python",
@@ -74,6 +89,7 @@
     "shortTitle": "Markdown vault MCP",
     "asciiLabel": "[VH]",
     "category": "Developer Tool",
+    "discipline": "AI tooling",
     "description": "An MCP server I built to expose Obsidian-style Markdown vaults to agents. Published on npm, stdio-only, and auto-versioned with git.",
     "stack": [
       "Python",
@@ -96,6 +112,7 @@
     "shortTitle": "Termchat in your pocket",
     "asciiLabel": "[TM]",
     "category": "Mobile",
+    "discipline": "Mobile",
     "description": "The Android client I built so termchat works away from the keyboard. Same anonymous rooms, Flutter UI, currently in closed beta on Google Play.",
     "stack": [
       "Flutter",
@@ -118,6 +135,7 @@
     "shortTitle": "CSS remix experiment",
     "asciiLabel": "[SC]",
     "category": "Experiment",
+    "discipline": "Browser automation",
     "description": "A weekend experiment I built: point it at a page, pull the CSS apart, mutate the design language, and hand back something stranger. Node, Puppeteer, MongoDB.",
     "stack": [
       "Node.js",

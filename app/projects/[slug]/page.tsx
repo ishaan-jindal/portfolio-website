@@ -102,7 +102,7 @@ export default async function ProjectPage({
       <h1 className="section-title mt-4">{project.title}</h1>
       <p className="mt-3 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-[var(--muted)]">
         {project.shortTitle} <span aria-hidden="true">·</span>{" "}
-        {project.category}
+        {project.discipline}
       </p>
 
       <p className="mt-6 max-w-2xl text-sm leading-6 text-[var(--soft)]">
@@ -130,6 +130,17 @@ export default async function ProjectPage({
           </li>
         ))}
       </ul>
+
+      {project.architecture && (
+        <section className="mt-10 max-w-2xl" aria-label="Architecture">
+          <h2 className="eyebrow text-[var(--foreground)]">
+            How it fits together
+          </h2>
+          <pre className="mt-4 overflow-x-auto border border-[var(--border)] bg-[rgba(0,0,0,0.25)] p-4 font-mono text-xs leading-6 text-[var(--muted)]">
+            {project.architecture.join("\n")}
+          </pre>
+        </section>
+      )}
 
       <ProjectLinks project={project} />
 

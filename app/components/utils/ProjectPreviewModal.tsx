@@ -72,7 +72,8 @@ const ProjectPreviewModal: React.FC<Props> = ({ project, onClose }) => {
             <div className="flex items-start justify-between gap-6">
               <div>
                 <p className="eyebrow text-[var(--accent)]">
-                  {project.shortTitle}
+                  {project.shortTitle} <span aria-hidden="true">·</span>{" "}
+                  {project.discipline}
                 </p>
                 <h3
                   id="project-modal-title"

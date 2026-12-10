@@ -34,7 +34,7 @@ const ProjectIndexRow = ({ project, index, onClick, onPreview }: Props) => (
       ))}
     </span>
 
-    <span className="index-row__cat">{project.category}</span>
+    <span className="index-row__cat">{project.discipline}</span>
 
     <span className="index-row__arrow" aria-hidden="true">
       →

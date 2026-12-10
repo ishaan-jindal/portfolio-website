@@ -28,7 +28,8 @@ const Preview = ({ project, index }: { project: Project; index: number }) => (
       {project.title}
     </h3>
     <p className="mt-1 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-[var(--muted)]">
-      {project.shortTitle}
+      {project.shortTitle} <span aria-hidden="true">·</span>{" "}
+      <span className="text-[var(--accent-2)]">{project.discipline}</span>
     </p>
     <p className="mt-4 text-sm leading-6 text-[var(--soft)]">
       {project.description}
