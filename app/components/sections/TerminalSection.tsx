@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import Link from "next/link";
 import { useInView, useReducedMotion } from "framer-motion";
 import type { Project } from "@/app/lib/projects";
 import CopyButton from "../utils/CopyButton";
@@ -8,7 +9,7 @@ import CopyButton from "../utils/CopyButton";
 /* Output mirrors app/api/cli/* and /tea verbatim — no invented facts. */
 
 type Tone = "head" | "key" | "muted" | "accent" | "link";
-type Line = { text: string; tone?: Tone };
+type Line = { text: string; tone?: Tone; href?: string };
 type Entry = { id: number; cmd: string | null; lines: Line[] };
 
 const TONE_CLASS: Record<Tone, string> = {
@@ -52,6 +53,8 @@ const TerminalSection = ({ projects }: { projects: Project[] }) => {
   const [log, setLog] = useState<Entry[]>([BOOT]);
   const [typing, setTyping] = useState<string | null>(null);
   const [input, setInput] = useState("");
+  const [history, setHistory] = useState<string[]>([]);
+  const [historyIndex, setHistoryIndex] = useState(-1);
   const runId = useRef(0);
   const started = useRef(false);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -73,7 +76,10 @@ const TerminalSection = ({ projects }: { projects: Project[] }) => {
           return [
             { text: `Projects — ${String(projects.length).padStart(2, "0")} indexed`, tone: "head" },
             ...projects.flatMap((p) => [
-              { text: `${p.asciiLabel} ${p.title} — ${p.shortTitle}` },
+              {
+                text: `${p.asciiLabel} ${p.title} — ${p.shortTitle}`,
+                href: `/projects/${p.id}`,
+              },
               { text: `    ${p.stack.join(" · ")}`, tone: "muted" as Tone },
             ]),
           ];
@@ -158,6 +164,49 @@ const TerminalSection = ({ projects }: { projects: Project[] }) => {
     [outputFor, reduce]
   );
 
+  // Shell niceties: history, ^L, tab completion.
+  const execute = useCallback(
+    (raw: string) => {
+      const cmd = raw.trim();
+      if (!cmd) return;
+      setHistory((h) => [...h, cmd]);
+      setHistoryIndex(-1);
+      run(cmd);
+    },
+    [run]
+  );
+
+  const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowUp") {
+      e.preventDefault();
+      const next = historyIndex === -1 ? history.length - 1 : Math.max(0, historyIndex - 1);
+      if (history[next] !== undefined) {
+        setHistoryIndex(next);
+        setInput(history[next]);
+      }
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (historyIndex === -1) return;
+      const next = historyIndex + 1;
+      if (next >= history.length) {
+        setHistoryIndex(-1);
+        setInput("");
+      } else {
+        setHistoryIndex(next);
+        setInput(history[next]);
+      }
+    } else if (e.key === "Tab") {
+      e.preventDefault();
+      const prefix = input.trim().toLowerCase();
+      const match = COMMANDS.find((c) => c.startsWith(prefix));
+      if (match) setInput(match);
+    } else if (e.ctrlKey && e.key === "l") {
+      e.preventDefault();
+      setTyping(null);
+      setLog([]);
+    }
+  };
+
   // First scroll into view: play `whoami` once.
   useEffect(() => {
     if (inView && !started.current) {
@@ -225,16 +274,29 @@ const TerminalSection = ({ projects }: { projects: Project[] }) => {
                     {entry.cmd}
                   </p>
                 )}
-                {entry.lines.map((line, i) => (
-                  <p
-                    key={i}
-                    className={`whitespace-pre-wrap break-words ${
-                      line.tone ? TONE_CLASS[line.tone] : "text-[var(--soft)]"
-                    }`}
-                  >
-                    {line.text}
-                  </p>
-                ))}
+                {entry.lines.map((line, i) =>
+                  line.href ? (
+                    <Link
+                      key={i}
+                      href={line.href}
+                      prefetch={false}
+                      className={`block whitespace-pre-wrap break-words underline underline-offset-4 hover:text-[var(--accent)] ${
+                        line.tone ? TONE_CLASS[line.tone] : "text-[var(--soft)]"
+                      }`}
+                    >
+                      {line.text}
+                    </Link>
+                  ) : (
+                    <p
+                      key={i}
+                      className={`whitespace-pre-wrap break-words ${
+                        line.tone ? TONE_CLASS[line.tone] : "text-[var(--soft)]"
+                      }`}
+                    >
+                      {line.text}
+                    </p>
+                  )
+                )}
               </div>
             ))}
             {typing !== null && (
@@ -252,7 +314,7 @@ const TerminalSection = ({ projects }: { projects: Project[] }) => {
             className="flex items-center gap-2 border-t border-[var(--border)] px-4 py-3 sm:px-5"
             onSubmit={(e) => {
               e.preventDefault();
-              run(input);
+              execute(input);
               setInput("");
             }}
           >
@@ -266,7 +328,8 @@ const TerminalSection = ({ projects }: { projects: Project[] }) => {
               id="term-input"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              className="term-input font-mono text-xs"
+              onKeyDown={onKeyDown}
+              className="term-input font-mono text-base sm:text-xs"
               placeholder="help"
               autoComplete="off"
               spellCheck={false}
@@ -281,7 +344,7 @@ const TerminalSection = ({ projects }: { projects: Project[] }) => {
               <button
                 key={cmd}
                 type="button"
-                onClick={() => run(cmd)}
+                onClick={() => execute(cmd)}
                 className="text-button"
               >
                 {cmd}
