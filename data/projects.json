@@ -60,6 +60,27 @@
     "liveLink": "https://termchat.sacred99.online"
   },
   {
+    "id": "corrodex",
+    "title": "Corrodex",
+    "shortTitle": "Native file manager",
+    "asciiLabel": "[CX]",
+    "category": "Application",
+    "discipline": "Native desktop",
+    "description": "A native file manager I wrote in Rust on top of Rune. It browses folders on Linux, macOS, and Windows, ships prebuilt binaries, and can render a scene headlessly for snapshots.",
+    "stack": [
+      "Rust",
+      "Rune",
+      "Vulkan"
+    ],
+    "highlights": [
+      "Native desktop UI in Rust, built with Rune",
+      "Prebuilt Linux, macOS and Windows binaries per release",
+      "Headless scene snapshots for reproducible screenshots",
+      "Version 0.x: it works, the surface can still change"
+    ],
+    "githubLink": "https://github.com/ishaan-jindal/corrodex"
+  },
+  {
     "id": "boss-vs-you",
     "title": "BOSS vs YOU",
     "shortTitle": "LLM boss battler",
@@ -105,29 +126,6 @@
       "Install with npx vaults-hub"
     ],
     "githubLink": "https://github.com/ishaan-jindal/vaults-hub"
-  },
-  {
-    "id": "termchat-mobile",
-    "title": "Termchat Mobile",
-    "shortTitle": "Termchat in your pocket",
-    "asciiLabel": "[TM]",
-    "category": "Mobile",
-    "discipline": "Mobile",
-    "description": "The Android client I built so termchat works away from the keyboard. Same anonymous rooms, Flutter UI, currently in closed beta on Google Play.",
-    "stack": [
-      "Flutter",
-      "Dart",
-      "WebSockets"
-    ],
-    "highlights": [
-      "Same rooms as the terminal client",
-      "No signup, no history you didn't ask for",
-      "Flutter client for Android",
-      "Closed beta on Google Play"
-    ],
-    "githubLink": "https://github.com/ishaan-jindal/termchat-mobile",
-    "liveLink": "https://play.google.com/store/apps/details?id=tech.ishaanjindal.termchat",
-    "testerLink": "https://groups.google.com/g/termchat-testers/"
   },
   {
     "id": "steal-css",
