@@ -37,6 +37,14 @@ export async function generateMetadata({
       title: project.title,
       description,
       url: `/projects/${project.id}`,
+      siteName: "Ishaan Jindal",
+      type: "article",
+      images: ["/og.jpg"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description,
       images: ["/og.jpg"],
     },
   };
@@ -83,8 +91,14 @@ export default async function ProjectPage({
     "@type": "SoftwareSourceCode",
     name: project.title,
     description: project.description,
+    url: `https://ishaanjindal.tech/projects/${project.id}`,
+    author: {
+      "@type": "Person",
+      name: "Ishaan Jindal",
+      url: "https://ishaanjindal.tech",
+    },
     codeRepository: project.githubLink,
-    programmingLanguage: project.stack.join(", "),
+    programmingLanguage: project.stack,
   };
 
   return (

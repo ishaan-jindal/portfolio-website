@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import HeroSection from './components/sections/HeroSection';
 import ProjectsSection from './components/sections/ProjectsSection';
 import TerminalSection from './components/sections/TerminalSection';
@@ -14,6 +15,12 @@ import { getSkills } from './lib/skills';
 
 // CSP nonces require dynamic rendering so Next can inject them per-request
 export const dynamic = "force-dynamic";
+
+// Canonical lives on the home page, not the root layout: a layout-level
+// canonical would silently point every future page at "/" .
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   const projects = getProjects();

@@ -1,14 +1,29 @@
-I'm Ishaan Jindal. I build terminal tools, mobile apps, web experiments, and the infrastructure behind them.
+# Ishaan Jindal
+
+> Ishaan Jindal is a software developer who builds terminal tools, mobile apps, web experiments, and the infrastructure behind them. Most of it is open source.
+
 Site: https://ishaanjindal.tech
 
-Projects I built:
-- Runnix: a sandbox for running untrusted code with Docker + gVisor isolation.
-- Termchat: anonymous terminal chatrooms for realtime collaboration.
-- BOSS vs YOU: a pixel-dungeon boss battler against an LLM that learns your habits.
-- Vaults Hub: an MCP server for Obsidian-style Markdown vaults.
-- Termchat Mobile: the Android client for termchat, in closed beta on Google Play.
-- Steal CSS: an experiment that extracts and remixes a page's styling.
+## Projects
 
-GitHub: https://github.com/ishaan-jindal
-LinkedIn: https://linkedin.com/in/jindal-ishaan
-Sitemap: https://ishaanjindal.tech/sitemap.xml
+- [Runnix](https://ishaanjindal.tech/projects/runnix): a sandbox for running untrusted code with Docker + gVisor isolation.
+- [Termchat](https://ishaanjindal.tech/projects/termchat): anonymous terminal chatrooms for realtime collaboration.
+- [Corrodex](https://ishaanjindal.tech/projects/corrodex): a native file manager written in Rust on top of Rune.
+- [BOSS vs YOU](https://ishaanjindal.tech/projects/boss-vs-you): a pixel-dungeon boss battler against an LLM that learns your habits.
+- [Vaults Hub](https://ishaanjindal.tech/projects/vaults-hub): an MCP server for Obsidian-style Markdown vaults.
+- [Steal CSS](https://ishaanjindal.tech/projects/steal-css): an experiment that extracts and remixes a page's styling.
+
+## Pages
+
+- [Resume](https://ishaanjindal.tech/resume)
+- [Sitemap](https://ishaanjindal.tech/sitemap.xml)
+
+## Elsewhere
+
+- GitHub: https://github.com/ishaan-jindal
+- LinkedIn: https://linkedin.com/in/jindal-ishaan
+- X: https://x.com/Ishaan1899
+
+## Machine-readable
+
+- CLI (text/plain for terminal clients): https://ishaanjindal.tech/api/cli

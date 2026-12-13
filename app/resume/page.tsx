@@ -7,6 +7,20 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/resume",
   },
+  openGraph: {
+    title: "Resume — Ishaan Jindal",
+    description:
+      "My resume: software developer working on systems, terminals, and the web.",
+    url: "/resume",
+    images: ["/og.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Resume — Ishaan Jindal",
+    description:
+      "My resume: software developer working on systems, terminals, and the web.",
+    images: ["/og.jpg"],
+  },
 };
 
 // CSP nonces require dynamic rendering so Next can inject them per-request

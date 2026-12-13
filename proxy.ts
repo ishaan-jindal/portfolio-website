@@ -21,6 +21,7 @@ const KNOWN_ROUTES = new Set([
   "/",
   "/resume",
   "/manifest.webmanifest",
+  "/llms.txt",
 ]);
 
 function buildCsp(nonce: string): string {

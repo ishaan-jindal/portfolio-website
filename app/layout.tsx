@@ -31,12 +31,21 @@ export const metadata: Metadata = {
     template: "%s — Ishaan Jindal",
   },
   description: siteDescription,
+  authors: [{ name: "Ishaan Jindal", url: "https://ishaanjindal.tech" }],
   icons: {
     icon: "/favicon.ico",
     apple: "/apple-touch-icon.png",
   },
-  alternates: {
-    canonical: "/",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   openGraph: {
     title: "Ishaan Jindal — Software Developer",
@@ -59,29 +68,58 @@ export const metadata: Metadata = {
     title: "Ishaan Jindal — Software Developer",
     description: siteDescription,
     images: ["/og.jpg"],
+    creator: "@Ishaan1899",
   },
 };
 
 const personSchema = {
+  "@type": "Person",
+  "@id": "https://ishaanjindal.tech/#person",
   name: "Ishaan Jindal",
   url: "https://ishaanjindal.tech",
-  "@id": "https://ishaanjindal.tech/#person",
+  image: "https://ishaanjindal.tech/og.jpg",
   jobTitle: "Software Developer",
   description: siteDescription,
   email: "mailto:ishaanjindal2006@gmail.com",
+  knowsAbout: [
+    "Software development",
+    "Systems programming",
+    "Go",
+    "TypeScript",
+    "Docker",
+    "Kubernetes",
+    "Terraform",
+    "Linux",
+  ],
   sameAs: [
     "https://github.com/ishaan-jindal",
     "https://linkedin.com/in/jindal-ishaan",
     "https://x.com/Ishaan1899",
   ],
-  "@context": "https://schema.org",
-  "@type": "Person",
+};
+
+const websiteSchema = {
+  "@type": "WebSite",
+  "@id": "https://ishaanjindal.tech/#website",
+  url: "https://ishaanjindal.tech",
+  name: "Ishaan Jindal",
+  inLanguage: "en",
+  author: { "@id": "https://ishaanjindal.tech/#person" },
 };
 
 const profilePageSchema = {
   "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  mainEntity: personSchema,
+  "@graph": [
+    personSchema,
+    websiteSchema,
+    {
+      "@type": "ProfilePage",
+      "@id": "https://ishaanjindal.tech/#profile",
+      url: "https://ishaanjindal.tech",
+      mainEntity: { "@id": "https://ishaanjindal.tech/#person" },
+      isPartOf: { "@id": "https://ishaanjindal.tech/#website" },
+    },
+  ],
 };
 
 export default function RootLayout({
